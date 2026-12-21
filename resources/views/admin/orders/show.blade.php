@@ -1,0 +1,302 @@
+@extends('layouts.app')
+
+@section('content')
+
+    @php
+        $admin_user_ids = \App\User::where('user_type', 'admin')->pluck('id');
+        $admin_order_details = $order->orderDetails->whereIn('seller_id', $admin_user_ids);
+        $status_order_detail = $admin_order_details->first() ?: $order->orderDetails->first();
+    @endphp
+
+    <div class="panel">
+    	<div class="panel-body">
+    		<div class="invoice-masthead">
+    			<div class="invoice-text">
+    				<h3 class="h3 text-medium mar-no text-primary">{{ __('Order Details') }}</h3>
+    			</div>
+    		</div>
+            <div class="row">
+                @php
+                    $delivery_status = $status_order_detail->delivery_status;
+                    $payment_status = $status_order_detail->payment_status;
+                @endphp
+                <div class="col-lg-offset-6 col-lg-3">
+                    <label for="update_payment_status">{{__('Payment Status')}}</label>
+                    <select class="form-control demo-select2"  data-minimum-results-for-search="Infinity" id="update_payment_status">
+                        <option value="paid" @if ($payment_status == 'paid') selected @endif>{{__('Paid')}}</option>
+                        <option value="unpaid" @if ($payment_status == 'unpaid') selected @endif>{{__('Unpaid')}}</option>
+                    </select>
+                    <button type="button" class="btn btn-success btn-sm btn-block mar-top" id="save_payment_status">{{ __('ثبت وضعیت پرداخت') }}</button>
+                </div>
+                <div class="col-lg-3">
+                    <label for="update_delivery_status">{{__('Delivery Status')}}</label>
+                    <select class="form-control demo-select2"  data-minimum-results-for-search="Infinity" id="update_delivery_status">
+                        <option value="pending" @if ($delivery_status == 'pending') selected @endif>{{__('Pending')}}</option>
+                        <option value="on_review" @if ($delivery_status == 'on_review') selected @endif>{{__('On review')}}</option>
+                        <option value="on_delivery" @if ($delivery_status == 'on_delivery') selected @endif>{{__('On delivery')}}</option>
+                        <option value="delivered" @if ($delivery_status == 'delivered') selected @endif>{{__('Delivered')}}</option>
+                    </select>
+                    <button type="button" class="btn btn-success btn-sm btn-block mar-top" id="save_delivery_status">{{ __('ثبت وضعیت تحویل') }}</button>
+                </div>
+            </div>
+            <hr>
+    		<div class="invoice-bill row">
+    			<div class="col-sm-6 text-xs-center">
+    				<address>
+        				<strong class="text-main">{{ json_decode($order->shipping_address)->name }}</strong><br><br>
+                         {{ json_decode($order->shipping_address)->email }}<br><br>
+                         {{ json_decode($order->shipping_address)->phone }}<br><br>
+        				 {{ json_decode($order->shipping_address)->address }}, {{ json_decode($order->shipping_address)->city }}
+                    </address>
+                    @if ($order->manual_payment && is_array(json_decode($order->manual_payment_data, true)))
+                        <br>
+                        <strong class="text-main">{{ __('Payment Information') }}</strong><br>
+                        Name: {{ json_decode($order->manual_payment_data)->name }}, Amount: {{ single_price(json_decode($order->manual_payment_data)->amount) }}, TRX ID: {{ json_decode($order->manual_payment_data)->trx_id }}
+                        <br>
+                        <a href="{{ asset(json_decode($order->manual_payment_data)->photo) }}" target="_blank"><img src="{{ asset(json_decode($order->manual_payment_data)->photo) }}" alt="" height="100"></a>
+                    @endif
+    			</div>
+    			<div class="col-sm-6 text-xs-center">
+    				<table class="invoice-details">
+    				<tbody>
+    				<tr>
+    					<td class="text-main text-bold">
+    						{{__('کد سفارش')}}
+    					</td>
+    					<td class="text-right text-info text-bold">
+    						{{ $order->code }}
+    					</td>
+    				</tr>
+    				<tr>
+    					<td class="text-main text-bold">
+    						{{__('Order Status')}}
+    					</td>
+                        @php
+                            $status = $status_order_detail->delivery_status;
+                        @endphp
+    					<td class="text-right">
+                            @if($status == 'delivered')
+                                <span class="badge badge-success">تحویل داده شد</span>
+                            @else
+                                <span class="badge badge-info">
+								@if($status == 'pending')
+									در انتظار تایید		
+								@elseif($status == 'on_review')
+									در حال بررسی
+								@elseif($status == 'on_delivery')
+									در حال تحویل
+								@endif	
+								</span>
+                            @endif
+    					</td>
+    				</tr>
+    				<tr>
+    					<td class="text-main text-bold">
+    						{{__('Order Date')}}
+    					</td>
+    					<td class="text-right">
+							<input type="text" class="disabled-persian-date" id="order-date" value="{{ date('m/d/Y h:i', $order->date) }}">
+							<input type="hidden" id="order-date-gregorian" value="{{ date('m/d/Y h:i', $order->date) }}">
+    					</td>
+    				</tr>
+                    <tr>
+    					<td class="text-main text-bold">
+    						{{__('Total amount')}}
+    					</td>
+    					<td class="text-right">
+                        {{ single_price($order->grand_total) }}
+    					</td>
+    				</tr>
+                    <tr>
+    					<td class="text-main text-bold">
+    						{{__('Payment method')}}
+    					</td>
+    					<td class="text-right">
+							@if($order->payment_type == 'cash_on_delivery')
+								پرداخت در محل
+							@else	
+    							{{ ucfirst(str_replace('_', ' ', $order->payment_type)) }}
+							@endif	
+    					</td>
+    				</tr>
+    				</tbody>
+    				</table>
+    			</div>
+    		</div>
+    		<hr class="new-section-sm bord-no">
+    		<div class="row">
+    			<div class="col-lg-12 table-responsive">
+    				<table class="table table-bordered invoice-summary">
+        				<thead>
+            				<tr class="bg-trans-dark">
+                                <th class="min-col">#</th>
+                                <th width="10%">
+            						{{__('Photo')}}
+            					</th>
+            					<th class="text-uppercase">
+            						توضیحات
+            					</th>
+                                <th class="text-uppercase">
+            						{{__('Delivery Type')}}
+            					</th>
+            					<th class="min-col text-center text-uppercase">
+            						{{__('Qty')}}
+            					</th>
+            					<th class="min-col text-center text-uppercase">
+            						{{__('Price')}}
+            					</th>
+            					<th class="min-col text-right text-uppercase">
+            						{{__('Total')}}
+            					</th>
+            				</tr>
+        				</thead>
+        				<tbody>
+                            @foreach ($admin_order_details as $key => $orderDetail)
+                                <tr>
+                                    <td>{{ $key+1 }}</td>
+                                    <td>
+                                        @if ($orderDetail->product != null)
+                    						<a href="{{ route('product', $orderDetail->product->slug) }}" target="_blank"><img height="50" src={{ asset($orderDetail->product->thumbnail_img) }}/></a>
+                                        @else
+                                            <strong>{{ __('N/A') }}</strong>
+                                        @endif
+                                    </td>
+                					<td>
+                                        @if ($orderDetail->product != null)
+                    						<strong><a href="{{ route('product', $orderDetail->product->slug) }}" target="_blank">{{ $orderDetail->product->name }}</a></strong>
+                    						<small>{{ $orderDetail->variation }}</small>
+                                        @else
+                                            <strong>{{ __('Product Unavailable') }}</strong>
+                                        @endif
+                					</td>
+                                    <td>
+                                        @if ($orderDetail->shipping_type != null && $orderDetail->shipping_type == 'home_delivery')
+                                            {{ __('Home Delivery') }}
+                                        @elseif ($orderDetail->shipping_type == 'pickup_point')
+                                            @if ($orderDetail->pickup_point != null)
+                                                {{ $orderDetail->pickup_point->name }} ({{ __('Pickup Point') }})
+                                            @else
+                                                {{ __('Pickup Point') }}
+                                            @endif
+                                        @endif
+                                    </td>
+                					<td class="text-center">
+                						{{ $orderDetail->quantity }}
+                					</td>
+                					<td class="text-center">
+                						{{ single_price($orderDetail->price/$orderDetail->quantity) }}
+                					</td>
+                                    <td class="text-center">
+                						{{ single_price($orderDetail->price) }}
+                					</td>
+                				</tr>
+                            @endforeach
+        				</tbody>
+    				</table>
+    			</div>
+    		</div>
+    		<div class="clearfix">
+    			<table class="table invoice-total">
+    			<tbody>
+    			<tr>
+    				<td>
+    					<strong>{{__('Sub Total')}} :</strong>
+    				</td>
+    				<td>
+                        {{ single_price($order->orderDetails->sum('price')) }}
+    				</td>
+    			</tr>
+    			<tr>
+    				<td>
+    					<strong>{{__('Tax')}} :</strong>
+    				</td>
+    				<td>
+                        {{ single_price($order->orderDetails->sum('tax')) }}
+    				</td>
+    			</tr>
+                <tr>
+    				<td>
+    					<strong>{{__('Shipping')}} :</strong>
+    				</td>
+    				<td>
+                        {{ single_price($order->orderDetails->sum('shipping_cost')) }}
+    				</td>
+    			</tr>
+                <tr>
+                    <td>
+                        <strong>هزینه بسته‌بندی :</strong>
+                    </td>
+                    <td>
+                        {{ single_price($order->packaging_fee ?? 0) }}
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <strong>هزینه تیپاکس :</strong>
+                    </td>
+                    <td>
+                        {{ single_price($order->tipax_shipping_fee ?? 0) }}
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <strong>تخفیف :</strong>
+                    </td>
+                    <td>
+                        {{ single_price($order->coupon_discount) }}
+                    </td>
+                </tr>
+    			<tr>
+    				<td>
+                        <strong>{{__('TOTAL')}} :</strong>
+    				</td>
+    				<td class="text-bold h4">
+                        {{ single_price($order->grand_total) }}
+    				</td>
+    			</tr>
+    			</tbody>
+    			</table>
+    		</div>
+    		<div class="text-right no-print">
+    			<a href="{{ route('seller.invoice.download', $order->id) }}" class="btn btn-default"><i class="demo-pli-printer icon-lg"></i></a>
+    		</div>
+    	</div>
+    </div>
+@endsection
+
+@section('script')
+    <script type="text/javascript">
+        function saveOrderStatus(button, select, url, successMessage) {
+            var $button = $(button);
+            var originalText = $button.text();
+
+            $button.prop('disabled', true).text('در حال ثبت...');
+            $.ajax({
+                type: 'POST',
+                url: url,
+                data: {
+                    _token: '{{ csrf_token() }}',
+                    order_id: {{ $order->id }},
+                    status: $(select).val()
+                }
+            }).done(function () {
+                showAlert('success', successMessage);
+            }).fail(function (xhr) {
+                var message = xhr.responseJSON && xhr.responseJSON.message
+                    ? xhr.responseJSON.message
+                    : 'ثبت تغییرات انجام نشد. لطفاً دوباره تلاش کنید.';
+                showAlert('danger', message);
+            }).always(function () {
+                $button.prop('disabled', false).text(originalText);
+            });
+        }
+
+        $('#save_delivery_status').on('click', function () {
+            saveOrderStatus(this, '#update_delivery_status', '{{ route('orders.update_delivery_status') }}', 'وضعیت تحویل ذخیره شد.');
+        });
+
+        $('#save_payment_status').on('click', function () {
+            saveOrderStatus(this, '#update_payment_status', '{{ route('orders.update_payment_status') }}', 'وضعیت پرداخت ذخیره شد.');
+        });
+    </script>
+@endsection

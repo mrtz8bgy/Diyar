@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480">
+  <rect width="640" height="480" rx="32" fill="#f0e9f1"/>
+  <circle cx="492" cy="95" r="52" fill="#fff" opacity=".8"/>
+  <path d="M235 125c-95 110-50 235 74 260 112 22 192-42 170-139-18-80-104-129-202-111" fill="none" stroke="#8a6c8c" stroke-linecap="round" stroke-width="24"/>
+  <circle cx="310" cy="293" r="52" fill="#c29264"/>
+  <path d="M310 267c-18 17-28 32-28 45a28 28 0 0 0 56 0c0-13-10-28-28-45z" fill="#fff4e8"/>
+  <circle cx="243" cy="168" r="12" fill="#d3a47d"/>
+  <circle cx="452" cy="307" r="12" fill="#d3a47d"/>
+  <text x="320" y="450" fill="#644d66" font-family="sans-serif" font-size="24" text-anchor="middle">نمونه اکسسوری کیف</text>
+</svg>
