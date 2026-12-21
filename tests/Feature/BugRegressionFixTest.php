@@ -559,6 +559,27 @@ class BugRegressionFixTest extends TestCase
     }
 
     /**
+     * نبود تنظیم guest checkout نباید صفحه checkout را با خطای ۵۰۰ متوقف کند.
+     *
+     * @test
+     */
+    public function checkout_defaults_to_requiring_login_when_guest_setting_is_missing() : void
+    {
+        \App\BusinessSetting::where('type', 'guest_checkout_active')->delete();
+        \Auth::logout();
+
+        $response = app(\App\Http\Middleware\CheckoutMiddleware::class)->handle(
+            \Illuminate\Http\Request::create('/checkout', 'GET'),
+            function () {
+                return response('next');
+            }
+        );
+
+        $this->assertSame(302, $response->getStatusCode());
+        $this->assertSame(route('user.login'), $response->getTargetUrl());
+    }
+
+    /**
      * در صورت نرسیدن به درگاه، اطلاعات سبد و تسویه برای تلاش دوباره حفظ شود.
      *
      * @test

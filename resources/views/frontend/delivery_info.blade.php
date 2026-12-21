@@ -3,7 +3,7 @@
 @section('content')
 
     <div id="page-content">
-        <section class="slice-xs sct-color-2 border-bottom">
+        <section class="slice-xs sct-color-2 border-bottom kp-cart-steps">
             <div class="container container-sm">
                 <div class="row cols-delimited justify-content-center">
                     <div class="col">
@@ -29,7 +29,7 @@
                     </div>
 
                     <div class="col">
-                        <div class="icon-block icon-block--style-1-v5 text-center active">
+                        <div class="icon-block icon-block--style-1-v5 text-center active" aria-current="step">
                             <div class="block-icon mb-0">
                                 <i class="la la-truck"></i>
                             </div>
@@ -64,15 +64,16 @@
             </div>
         </section>
 
-        <section class="py-4 gry-bg">
-            <div class="container">
+        <section class="py-4 gry-bg kp-delivery-page">
+            <div class="container kp-delivery-container">
                 <div class="row cols-xs-space cols-sm-space cols-md-space">
-                    <div class="col-xl-8">
-                        <form class="form-default" data-toggle="validator" action="{{ route('checkout.store_delivery_info') }}" role="form" method="POST">
+                    <div class="col-lg-8">
+                        <form class="form-default kp-delivery-form" data-toggle="validator" action="{{ route('checkout.store_delivery_info') }}" role="form" method="POST">
                             @csrf
                             @php
                                 $admin_products = array();
                                 $seller_products = array();
+                                $pickupPointEnabled = (int) \App\BusinessSetting::where('type', 'pickup_point')->value('value') === 1;
                                 // ── رفع باگ ─────────────────────────────────────
                                 // ۱) نبودِ سبد در نشست باعث «Invalid argument supplied
                                 //    for foreach()» و پاسخ ۵۰۰ می‌شد → پیش‌فرض [].
@@ -100,23 +101,23 @@
                             @endphp
 
                             @if (!empty($admin_products))
-                            <div class="card mb-3">
-                                <div class="card-header bg-white py-3">
-                                    <h5 class="heading-6 mb-0">محصولات {{ \App\GeneralSetting::first()->site_name }} </h5>
+                            <div class="card mb-3 kp-delivery-card">
+                                <div class="card-header bg-white py-3 kp-delivery-card__header">
+                                    <h5 class="heading-6 mb-0 kp-delivery-card__title"><i class="la la-store" aria-hidden="true"></i> محصولات {{ \App\GeneralSetting::first()->site_name }}</h5>
                                 </div>
-                                <div class="card-body">
-                                    <div class="row">
-                                        <div class="col-md-6">
-                                            <table class="table-cart">
+                                <div class="card-body kp-delivery-card__body">
+                                    <div class="row align-items-center kp-delivery-card__content">
+                                        <div class="col-md-6 kp-delivery-products">
+                                            <table class="table-cart kp-delivery-products__table">
                                                 <tbody>
                                                     @foreach ($admin_products as $key => $id)
                                                     <tr class="cart-item">
-                                                        <td class="product-image" width="25%">
+                                                        <td class="product-image kp-delivery-product__image" width="25%">
                                                             <a href="{{ route('product', \App\Product::find($id)->slug) }}" target="_blank">
                                                                 <img loading="lazy"  src="{{ asset(\App\Product::find($id)->thumbnail_img) }}">
                                                             </a>
                                                         </td>
-                                                        <td class="product-name yekan strong-600">
+                                                        <td class="product-name yekan strong-600 kp-delivery-product__name">
                                                             <a href="{{ route('product', \App\Product::find($id)->slug) }}" target="_blank" class="d-block c-base-2">
                                                                 {{ \App\Product::find($id)->name }}
                                                             </a>
@@ -126,33 +127,41 @@
                                                 </tbody>
                                             </table>
                                         </div>
-                                        <div class="col-md-6">
-                                            <div class="row">
-                                                <div class="col-6">
-                                                    <label class="d-flex align-items-center p-3 border rounded gry-bg c-pointer">
-                                                        <input type="radio" name="shipping_type_admin" value="home_delivery" checked class="d-none" onchange="show_pickup_point(this)" data-target=".pickup_point_id_admin">
-                                                        <span class="radio-box"></span>
-                                                        <span class="d-block mr-2 strong-600">
-                                                            {{ __('Home Delivery') }}
+                                        <div class="col-md-6 kp-delivery-methods">
+                                            <div class="row kp-shipping-methods">
+                                                <div class="col-12">
+                                                    <label class="kp-shipping-choice is-selected">
+                                                        <input type="radio" name="shipping_type_admin" value="home_delivery" checked class="kp-shipping-choice__input" onchange="show_pickup_point(this)" data-target=".pickup_point_id_admin">
+                                                        <span class="kp-shipping-choice__content">
+                                                            <span class="kp-shipping-choice__icon"><i class="la la-truck" aria-hidden="true"></i></span>
+                                                            <span class="kp-shipping-choice__text">
+                                                                <strong>{{ __('Home Delivery') }}</strong>
+                                                                <small>ارسال به نشانی ثبت‌شده</small>
+                                                            </span>
+                                                            <span class="kp-shipping-choice__indicator" aria-hidden="true"></span>
                                                         </span>
                                                     </label>
                                                 </div>
-                                                @if (\App\BusinessSetting::where('type', 'pickup_point')->first()->value == 1)
-                                                    <div class="col-6">
-                                                        <label class="d-flex align-items-center p-3 border rounded gry-bg c-pointer">
-                                                            <input type="radio" name="shipping_type_admin" value="pickup_point" class="d-none" onchange="show_pickup_point(this)" data-target=".pickup_point_id_admin">
-                                                            <span class="radio-box"></span>
-                                                            <span class="d-block ml-2 strong-600">
-                                                                {{ __('دریافت حضوری') }}
+                                                @if ($pickupPointEnabled)
+                                                    <div class="col-12">
+                                                        <label class="kp-shipping-choice">
+                                                            <input type="radio" name="shipping_type_admin" value="pickup_point" class="kp-shipping-choice__input" onchange="show_pickup_point(this)" data-target=".pickup_point_id_admin">
+                                                            <span class="kp-shipping-choice__content">
+                                                                <span class="kp-shipping-choice__icon"><i class="la la-map-marker" aria-hidden="true"></i></span>
+                                                                <span class="kp-shipping-choice__text">
+                                                                    <strong>{{ __('دریافت حضوری') }}</strong>
+                                                                    <small>تحویل سفارش از محل منتخب</small>
+                                                                </span>
+                                                                <span class="kp-shipping-choice__indicator" aria-hidden="true"></span>
                                                             </span>
                                                         </label>
                                                     </div>
                                                 @endif
                                             </div>
 
-                                            @if (\App\BusinessSetting::where('type', 'pickup_point')->first()->value == 1)
-                                                <div class="mt-3 pickup_point_id_admin d-none">
-                                                    <select class="pickup-select form-control-lg w-100" name="pickup_point_id_admin" data-placeholder="Select a pickup point">
+                                            @if ($pickupPointEnabled)
+                                                <div class="mt-3 pickup_point_id_admin d-none kp-pickup-field">
+                                                    <select class="pickup-select form-control-lg w-100 kp-pickup-select" name="pickup_point_id_admin" data-placeholder="Select a pickup point">
                                                             <option>{{__('Select your nearest pickup point')}}</option>
                                                         @foreach (\App\PickupPoint::where('pick_up_status',1)->get() as $key => $pick_up_point)
                                                             <option value="{{ $pick_up_point->id }}" data-address="{{ $pick_up_point->address }}" data-phone="{{ $pick_up_point->phone }}">
@@ -170,23 +179,23 @@
                             @endif
                             @if (!empty($seller_products))
                                 @foreach ($seller_products as $key => $seller_product)
-                                    <div class="card mb-3">
-                                        <div class="card-header bg-white py-3">
-                                            <h5 class="heading-6 mb-0"> محصولات {{ \App\Shop::where('user_id', $key)->first()->name }}</h5>
+                                    <div class="card mb-3 kp-delivery-card">
+                                        <div class="card-header bg-white py-3 kp-delivery-card__header">
+                                            <h5 class="heading-6 mb-0 kp-delivery-card__title"><i class="la la-store" aria-hidden="true"></i> محصولات {{ \App\Shop::where('user_id', $key)->first()->name }}</h5>
                                         </div>
-                                        <div class="card-body">
-                                            <div class="row no-gutters">
-                                                <div class="col-md-6">
-                                                    <table class="table-cart">
+                                        <div class="card-body kp-delivery-card__body">
+                                            <div class="row align-items-center kp-delivery-card__content">
+                                                <div class="col-md-6 kp-delivery-products">
+                                                    <table class="table-cart kp-delivery-products__table">
                                                         <tbody>
                                                             @foreach ($seller_product as $id)
                                                             <tr class="cart-item">
-                                                                <td class="product-image" width="25%">
+                                                                <td class="product-image kp-delivery-product__image" width="25%">
                                                                     <a href="{{ route('product', \App\Product::find($id)->slug) }}" target="_blank">
                                                                         <img loading="lazy"  src="{{ asset(\App\Product::find($id)->thumbnail_img) }}">
                                                                     </a>
                                                                 </td>
-                                                                <td class="product-name strong-600">
+                                                                <td class="product-name strong-600 kp-delivery-product__name">
                                                                     <a href="{{ route('product', \App\Product::find($id)->slug) }}" target="_blank" class="d-block c-base-2">
                                                                         {{ \App\Product::find($id)->name }}
                                                                     </a>
@@ -196,25 +205,33 @@
                                                         </tbody>
                                                     </table>
                                                 </div>
-                                                <div class="col-md-6">
-                                                    <div class="row">
-                                                        <div class="col-6">
-                                                            <label class="d-flex align-items-center p-3 border rounded gry-bg c-pointer">
-                                                                <input type="radio" name="shipping_type_{{ $key }}" value="home_delivery" checked class="d-none" onchange="show_pickup_point(this)" data-target=".pickup_point_id_{{ $key }}">
-                                                                <span class="radio-box"></span>
-                                                                <span class="d-block ml-2 strong-600">
-                                                                    {{ __('Home Delivery') }}
+                                                <div class="col-md-6 kp-delivery-methods">
+                                                    <div class="row kp-shipping-methods">
+                                                        <div class="col-12">
+                                                            <label class="kp-shipping-choice is-selected">
+                                                                <input type="radio" name="shipping_type_{{ $key }}" value="home_delivery" checked class="kp-shipping-choice__input" onchange="show_pickup_point(this)" data-target=".pickup_point_id_{{ $key }}">
+                                                                <span class="kp-shipping-choice__content">
+                                                                    <span class="kp-shipping-choice__icon"><i class="la la-truck" aria-hidden="true"></i></span>
+                                                                    <span class="kp-shipping-choice__text">
+                                                                        <strong>{{ __('Home Delivery') }}</strong>
+                                                                        <small>ارسال به نشانی ثبت‌شده</small>
+                                                                    </span>
+                                                                    <span class="kp-shipping-choice__indicator" aria-hidden="true"></span>
                                                                 </span>
                                                             </label>
                                                         </div>
-                                                        @if (\App\BusinessSetting::where('type', 'pickup_point')->first()->value == 1)
+                                                        @if ($pickupPointEnabled)
                                                             @if (is_array(json_decode(\App\Shop::where('user_id', $key)->first()->pick_up_point_id)))
-                                                                <div class="col-6">
-                                                                    <label class="d-flex align-items-center p-3 border rounded gry-bg c-pointer">
-                                                                        <input type="radio" name="shipping_type_{{ $key }}" value="pickup_point" class="d-none" onchange="show_pickup_point(this)" data-target=".pickup_point_id_{{ $key }}">
-                                                                        <span class="radio-box"></span>
-                                                                        <span class="d-block ml-2 strong-600">
-                                                                            {{ __('دریافت حضوری') }}
+                                                                <div class="col-12">
+                                                                    <label class="kp-shipping-choice">
+                                                                        <input type="radio" name="shipping_type_{{ $key }}" value="pickup_point" class="kp-shipping-choice__input" onchange="show_pickup_point(this)" data-target=".pickup_point_id_{{ $key }}">
+                                                                        <span class="kp-shipping-choice__content">
+                                                                            <span class="kp-shipping-choice__icon"><i class="la la-map-marker" aria-hidden="true"></i></span>
+                                                                            <span class="kp-shipping-choice__text">
+                                                                                <strong>{{ __('دریافت حضوری') }}</strong>
+                                                                                <small>تحویل سفارش از محل منتخب</small>
+                                                                            </span>
+                                                                            <span class="kp-shipping-choice__indicator" aria-hidden="true"></span>
                                                                         </span>
                                                                     </label>
                                                                 </div>
@@ -222,10 +239,10 @@
                                                         @endif
                                                     </div>
                                                     
-                                                    @if (\App\BusinessSetting::where('type', 'pickup_point')->first()->value == 1)
+                                                    @if ($pickupPointEnabled)
                                                         @if (is_array(json_decode(\App\Shop::where('user_id', $key)->first()->pick_up_point_id)))
-                                                            <div class="mt-3 pickup_point_id_{{ $key }} d-none">
-                                                                <select class="pickup-select form-control-lg w-100" name="pickup_point_id_{{ $key }}" data-placeholder="Select a pickup point">
+                                                            <div class="mt-3 pickup_point_id_{{ $key }} d-none kp-pickup-field">
+                                                                <select class="pickup-select form-control-lg w-100 kp-pickup-select" name="pickup_point_id_{{ $key }}" data-placeholder="Select a pickup point">
                                                                     <option>{{__('Select your nearest pickup point')}}</option>
                                                                     @foreach (json_decode(\App\Shop::where('user_id', $key)->first()->pick_up_point_id) as $pick_up_point)
                                                                         @if (\App\PickupPoint::find($pick_up_point) != null)
@@ -245,7 +262,7 @@
                                     </div>
                                 @endforeach
                             @endif
-                            <div class="row align-items-center pt-4">
+                            <div class="row align-items-center pt-4 kp-delivery-actions">
                                 <div class="col-md-6">
                                     <a href="{{ route('home') }}" class="link link--style-3">
                                         <i class="ion-android-arrow-back"></i>
@@ -253,12 +270,12 @@
                                     </a>
                                 </div>
                                 <div class="col-md-6 text-right">
-                                    <button type="submit" class="btn btn-styled btn-base-1">{{__('انتخاب شیوه پرداخت')}}</a>
+                                    <button type="submit" class="btn btn-styled btn-base-1">{{__('انتخاب شیوه پرداخت')}}</button>
                                 </div>
                             </div>
                         </form>
                     </div>
-                    <div class="col-lg-4 ml-lg-auto">
+                    <div class="col-lg-4 ml-lg-auto kp-delivery-summary">
                         @include('frontend.partials.cart_summary')
                     </div>
                 </div>
@@ -277,7 +294,8 @@
         	var value = $(el).val();
         	var target = $(el).data('target');
 
-            console.log(value);
+            $(el).closest('.kp-shipping-methods').find('.kp-shipping-choice').removeClass('is-selected');
+            $(el).closest('.kp-shipping-choice').addClass('is-selected');
 
         	if(value == 'home_delivery'){
                 if(!$(target).hasClass('d-none')){
