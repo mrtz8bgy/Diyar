@@ -163,9 +163,9 @@
                         selector.indexOf('mainbar') !== -1 ||
                         selector.indexOf('nav') !== -1 ||
                         selector.indexOf('mega') !== -1
-                        ? '#21150F'
-                        : '#251A14';
-                    element.style.borderColor = 'rgba(212, 175, 55, .16)';
+                        ? '#1B080A'
+                        : '#240B0D';
+                    element.style.borderColor = 'rgba(139, 21, 56, .24)';
                 } else {
                     element.style.backgroundColor = '';
                     element.style.borderColor = '';
@@ -176,7 +176,7 @@
         document.querySelectorAll('body, .body-wrap, main, .kp-homepage, .gry-bg').forEach(function (element) {
             element.style.visibility = 'visible';
             element.style.opacity = '1';
-            element.style.backgroundColor = dark ? '#17110D' : '';
+            element.style.backgroundColor = dark ? '#120607' : '';
             element.style.color = dark ? '#FFF8ED' : '';
         });
 
@@ -186,7 +186,7 @@
         });
 
         document.querySelectorAll('.d-mainbar a, .d-nav a, .lux-mega-section a, .d-mainbar small, .d-brand-wordmark small').forEach(function (element) {
-            element.style.color = dark ? '#E5D6C3' : '';
+            element.style.color = dark ? '#E7CED0' : '';
             element.style.background = '';
             element.style.webkitBackgroundClip = '';
             element.style.webkitTextFillColor = '';
@@ -194,7 +194,7 @@
 
         document.querySelectorAll('.d-brand-wordmark strong').forEach(function (element) {
             if (dark) {
-                element.style.background = 'linear-gradient(90deg, #C99A32 0%, #F5D77A 48%, #D4AF37 100%)';
+                element.style.background = 'linear-gradient(90deg, #4A0F1A 0%, #8B1538 48%, #E8898D 100%)';
                 element.style.webkitBackgroundClip = 'text';
                 element.style.backgroundClip = 'text';
                 element.style.webkitTextFillColor = 'transparent';
@@ -210,7 +210,7 @@
 
         document.querySelectorAll('h1, h2, h3, h4, h5, h6, .lux-mega-name, .lux-sub-cat-title, .lux-mega-banner strong, .category-name, .category-name-horizontal, .product-title, .d-service-card h5, .d-faq-q, .d-hero-stat strong').forEach(function (element) {
             if (dark) {
-                element.style.background = 'linear-gradient(90deg, #C99A32 0%, #F5D77A 48%, #D4AF37 100%)';
+                element.style.background = 'linear-gradient(90deg, #4A0F1A 0%, #8B1538 48%, #E8898D 100%)';
                 element.style.webkitBackgroundClip = 'text';
                 element.style.backgroundClip = 'text';
                 element.style.webkitTextFillColor = 'transparent';
@@ -225,13 +225,13 @@
         });
 
         document.querySelectorAll('.d-mainbar i, .d-nav i, .d-header-icons i, .lux-mega-section i').forEach(function (element) {
-            element.style.color = dark ? '#D4AF37' : '';
+            element.style.color = dark ? '#E8898D' : '';
         });
 
         document.querySelectorAll('.d-hero, .fullwidth-slider-section, .fullwidth-slider-section .slick-carousel, .fullwidth-slider-section .slick-list, .fullwidth-slider-section .slick-track').forEach(function (element) {
             element.style.visibility = 'visible';
             element.style.opacity = '1';
-            element.style.backgroundColor = dark ? '#17110D' : '';
+            element.style.backgroundColor = dark ? '#120607' : '';
         });
 
         document.querySelectorAll('.fullwidth-slider-section .slick-slide, .fullwidth-slider-section img').forEach(function (element) {
@@ -245,7 +245,7 @@
             if (slider) {
                 slider.style.position = 'relative';
                 slider.style.zIndex = '10';
-                slider.style.background = dark ? '#17110D' : '';
+                slider.style.background = dark ? '#120607' : '';
                 slider.style.marginInline = '0';
                 slider.style.height = '235px';
                 slider.style.minHeight = '235px';
@@ -257,7 +257,7 @@
                 element.style.width = '100%';
                 element.style.maxWidth = '100%';
                 element.style.overflow = 'hidden';
-                element.style.background = dark ? '#17110D' : '';
+                element.style.background = dark ? '#120607' : '';
             });
 
             var mobileTrack = document.querySelector('.kp-homepage .fullwidth-slider-section .slick-track');
@@ -289,7 +289,7 @@
                 element.style.visibility = 'visible';
                 element.style.opacity = '1';
                 element.style.zIndex = '2';
-                element.style.background = dark ? '#17110D' : '';
+                element.style.background = dark ? '#120607' : '';
             });
 
             document.querySelectorAll('.kp-homepage .fullwidth-slider-section .slick-slide img').forEach(function (element) {

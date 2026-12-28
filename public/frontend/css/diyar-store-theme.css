@@ -22,17 +22,17 @@
    بدون هیچ خطای ظاهری. این یعنی تغییر کاملاً بازگشت‌پذیر است.
 
    ── پالت رنگی ─────────────────────────────────────────────────────────
-     سبز جنگلی (اصلی)  #4f8068   → دکمه‌ها، لینک‌ها، نشان‌های تأکید
-     مرجانی  (ثانویه)  #ff6b52   → تخفیف‌ها، نشان‌های ویژه، جلب توجه
-     سبز روشن (موفق)   #2f9e6f
-     پس‌زمینه          #f7faf5   → فضای سفید و تمیز
-     کارت‌ها           #ffffff   → با سایه نرم و حاشیه بسیار کم‌رنگ
+     Cherry Red         #8B1538   → هویت اصلی و دکمه‌های مهم
+     Crimson            #B91D3C   → تأکیدها، تخفیف‌ها و تعامل‌ها
+     Burgundy           #4A0F1A   → هدر، عنوان‌ها و فوتر
+     Blush              #F8E8EC   → پس‌زمینه صفحات
+     Cream              #FFF8FA   → کارت‌ها و سطوح
 
    ── نکته درباره دسترس‌پذیری (Accessibility) ───────────────────────────
    نسبت کنتراست متن روی پس‌زمینه‌ها بررسی شده است:
-     • متن اصلی #283d33 روی #f7faf5  → نسبت ≈ ۱۱.۱:۱ (AAA)
-     • متن ثانویه #65776b روی #ffffff → نسبت ≈ ۴.۸:۱ (AA برای متن بدنه)
-     • متن سفید روی سبز جنگلی #4f8068  → نسبت ≈ ۴.۶:۱ (AA)
+     • متن اصلی #1A1A1A روی #F8E8EC  → نسبت کنتراست بالا
+     • متن سفید روی Burgundy #4A0F1A  → خوانا برای هدر و فوتر
+     • متن سفید روی Cherry Red #8B1538 → خوانا برای دکمه‌های اصلی
    ══════════════════════════════════════════════════════════════════════════ */
 
 /* ═══════════════════════════════════════════════════════════════════════
@@ -43,57 +43,65 @@
    نام متغیرها عمداً «d-» نگه داشته شده تا با نسخه اصلی سازگار بماند.
    ═══════════════════════════════════════════════════════════════════════ */
 :root {
-    /* ── تأکید اصلی: سبز جنگلی خانوادگی ── */
-    --d-gold:            #4f8068;
-    --d-gold-light:      #7fa38a;
-    --d-gold-dark:       #315d4d;
-    --d-gold-soft:       #e2eee3;
+    --diyar-primary:     #8B1538;
+    --diyar-secondary:   #B91D3C;
+    --diyar-burgundy:    #4A0F1A;
+    --diyar-page-bg:     #F8E8EC;
+    --diyar-card-bg:     #FFF8FA;
+    --diyar-text-primary:#1A1A1A;
+    --diyar-border-soft: #EBCBD4;
+    --diyar-text-white:  #FFFFFF;
+
+    --d-gold:            var(--diyar-primary);
+    --d-gold-light:      var(--diyar-secondary);
+    --d-gold-dark:       var(--diyar-burgundy);
+    --d-gold-soft:       #FBEFF2;
 
     /* ── پس‌زمینه‌های روشن (جای پالت سرمه‌ای تیره قبلی) ── */
-    --d-navy-900:        #f7faf5;   /* پس‌زمینه اصلی صفحه */
-    --d-navy-800:        #ffffff;   /* کارت و بخش‌های روشن‌تر */
-    --d-navy-700:        #ecf2ea;   /* بخش‌های خاکستری‌آبی ملایم */
-    --d-navy-600:        #e0eae0;
-    --d-navy-500:        #d7e4d7;
+    --d-navy-900:        var(--diyar-page-bg);
+    --d-navy-800:        var(--diyar-card-bg);
+    --d-navy-700:        #FBEFF2;
+    --d-navy-600:        var(--diyar-border-soft);
+    --d-navy-500:        #EBCBD4;
 
     /* ── متن ── */
-    --d-white:           #283d33;   /* متن اصلی (روی زمینه روشن) */
-    --d-gray-100:        #f1f5ef;
-    --d-gray-300:        #65776b;   /* متن ثانویه */
-    --d-gray-500:        #849188;
-    --d-gray-700:        #42554a;
+    --d-white:           var(--diyar-text-primary);
+    --d-gray-100:        #FBEFF2;
+    --d-gray-300:        #665359;
+    --d-gray-500:        #76666A;
+    --d-gray-700:        #4A0F1A;
 
     /* ── رنگ‌های وضعیت ── */
-    --d-danger:          #d64545;
+    --d-danger:          #B91D3C;
     --d-success:         #2f9e6f;
     --d-warn:            #d08b1a;
     --d-info:            #2c7fb8;
 
     /* ── مرجانی: رنگ مکمل برای تخفیف و جلب توجه ── */
-    --k-coral:           #ff6b52;
-    --k-coral-dark:      #e05339;
-    --k-coral-soft:      #fff0ed;
+    --k-coral:           var(--diyar-secondary);
+    --k-coral-dark:      var(--diyar-primary);
+    --k-coral-soft:      #F8E8EC;
 
     /* ── گرادیان‌ها: جای طلایی، سبز جنگلی ── */
-    --grad-gold:         linear-gradient(135deg, #315d4d 0%, #4f8068 45%, #7fa38a 100%);
-    --grad-gold-soft:    linear-gradient(135deg, #7fa38a 0%, #4f8068 100%);
-    --grad-navy:         linear-gradient(180deg, #ffffff 0%, #eef5ed 100%);
-    --grad-dark:         linear-gradient(180deg, #ffffff 0%, #f7faf5 100%);
+    --grad-gold:         linear-gradient(135deg, #4A0F1A 0%, #8B1538 45%, #B91D3C 100%);
+    --grad-gold-soft:    linear-gradient(135deg, #B91D3C 0%, #8B1538 100%);
+    --grad-navy:         linear-gradient(180deg, #FFF8FA 0%, #FBEFF2 100%);
+    --grad-dark:         linear-gradient(180deg, #FFF8FA 0%, #F8E8EC 100%);
 
     /* ── سایه‌ها: نرم و روشن (جای سایه‌های سیاه سنگین) ── */
-    --shadow-sm:         0 1px 3px rgba(40,61,51,.06);
-    --shadow-md:         0 4px 16px rgba(40,61,51,.08);
-    --shadow-lg:         0 12px 32px rgba(40,61,51,.10);
-    --shadow-gold:       0 6px 18px rgba(79,128,104,.18);
-    --shadow-gold-lg:    0 12px 30px rgba(79,128,104,.26);
+    --shadow-sm:         0 1px 3px rgba(74,15,26,.06);
+    --shadow-md:         0 4px 16px rgba(74,15,26,.08);
+    --shadow-lg:         0 12px 32px rgba(74,15,26,.10);
+    --shadow-gold:       0 6px 18px rgba(139,21,56,.18);
+    --shadow-gold-lg:    0 12px 30px rgba(139,21,56,.26);
 }
 
 /* ═══════════════════════════════════════════════════════════════════════
    ۲) پایه صفحه — بدنه و پوشش اصلی
    ═══════════════════════════════════════════════════════════════════════ */
 body {
-    background: #f7faf5 !important;
-    color: #283d33 !important;
+    background: #f8e8ec !important;
+    color: #1a1a1a !important;
     -webkit-font-smoothing: antialiased;
 }
 
@@ -102,37 +110,37 @@ body {
 }
 
 /* لینک‌ها: سبز جنگلی با تأکید ملایم */
-a { color: #4f8068; }
-a:hover, a:focus { color: #315d4d; }
+a { color: #8b1538; }
+a:hover, a:focus { color: #4a0f1a; }
 
 /* ═══════════════════════════════════════════════════════════════════════
    ۳) سربرگ — نوار بالا، نوار اصلی و منو
    ═══════════════════════════════════════════════════════════════════════ */
 .d-topbar {
-    background: #4f8068;
+    background: #8b1538;
     border-bottom: none;
     color: #ffffff;
 }
 .d-topbar a,
 .d-topbar .d-contact-info span,
-.d-topbar .d-top-links a { color: #e7f1e7; }
+.d-topbar .d-top-links a { color: #fbeff2; }
 .d-topbar a:hover,
 .d-topbar .d-top-links a:hover { color: #ffffff; }
 
 .d-mainbar {
-    background: #ffffff;
-    border-bottom: 1px solid #e0eae0;
-    box-shadow: 0 1px 4px rgba(40,61,51,.04);
+    background: var(--diyar-card-bg);
+    border-bottom: 1px solid #ebcbd4;
+    box-shadow: 0 1px 4px rgba(74, 15, 26,.04);
 }
 
 .d-nav {
-    background: #ffffff;
-    border-top: 1px solid #ecf2ea;
-    border-bottom: 1px solid #e0eae0;
+    background: var(--diyar-card-bg);
+    border-top: 1px solid #fbeff2;
+    border-bottom: 1px solid #ebcbd4;
 }
-.d-nav-links a { color: #42554a; }
+.d-nav-links a { color: #4a0f1a; }
 .d-nav-links a:hover,
-.d-nav-links li.active > a { color: #4f8068; }
+.d-nav-links li.active > a { color: #8b1538; }
 
 /* دکمه دسته‌بندی‌ها در منو */
 .d-cat-btn {
@@ -143,28 +151,28 @@ a:hover, a:focus { color: #315d4d; }
 
 /* کادر جست‌وجو */
 .d-search-form input {
-    background: #f1f5ef;
-    border: 1px solid #e0eae0;
-    color: #283d33;
+    background: #fbeff2;
+    border: 1px solid #ebcbd4;
+    color: #1a1a1a;
 }
-.d-search-form input::placeholder { color: #8c9b90; }
+.d-search-form input::placeholder { color: #76666a; }
 .d-search-form input:focus {
-    border-color: #4f8068;
-    background: #ffffff;
-    box-shadow: 0 0 0 3px rgba(79,128,104,.10);
+    border-color: #8b1538;
+    background: var(--diyar-card-bg);
+    box-shadow: 0 0 0 3px rgba(139, 21, 56,.10);
     outline: none;
 }
-.d-search-form button { background: #4f8068; color: #ffffff; }
+.d-search-form button { background: #8b1538; color: #ffffff; }
 
 /* آیکون‌های سربرگ */
-.d-icon-btn { color: #42554a; }
-.d-icon-btn:hover { color: #4f8068; }
+.d-icon-btn { color: #4a0f1a; }
+.d-icon-btn:hover { color: #8b1538; }
 
 /* جایگزین متنی لوگو (اگر هیچ تصویری موجود نبود) */
 .d-logo-fallback {
     font-weight: 800;
     font-size: 22px;
-    color: #4f8068;
+    color: #8b1538;
     letter-spacing: -.3px;
     white-space: nowrap;
 }
@@ -178,7 +186,7 @@ a:hover, a:focus { color: #315d4d; }
    `frontend/js/diyar-slider.js`).
    ═══════════════════════════════════════════════════════════════════════ */
 .fullwidth-slider-section {
-    background: #eef5ed;
+    background: #fbeff2;
     perspective: 1400px;
     perspective-origin: 50% 40%;
     position: relative;
@@ -213,7 +221,7 @@ a:hover, a:focus { color: #315d4d; }
 /* تصویر اسلاید */
 .fullwidth-slider-section img {
     border-radius: 0;
-    box-shadow: 0 10px 34px rgba(40,61,51,.12);
+    box-shadow: 0 10px 34px rgba(74, 15, 26,.12);
 }
 
 /* لایه متن روی اسلاید — روشن و خوانا روی تصویر */
@@ -225,64 +233,64 @@ a:hover, a:focus { color: #315d4d; }
         rgba(255,255,255,0) 100%);
 }
 .slide-content h2 {
-    color: #204d40;
+    color: #4a0f1a;
     font-weight: 800;
 }
-.slide-content p { color: #42554a; }
+.slide-content p { color: #4a0f1a; }
 .slide-btn-custom {
     background: var(--grad-gold);
     color: #ffffff !important;
-    box-shadow: 0 6px 18px rgba(79,128,104,.28);
+    box-shadow: 0 6px 18px rgba(139, 21, 56,.28);
 }
 .slide-btn-custom:hover {
-    background: linear-gradient(135deg, #315d4d 0%, #4f8068 100%);
+    background: linear-gradient(135deg, #4a0f1a 0%, #8b1538 100%);
     color: #ffffff !important;
 }
 
 /* نشانگرهای اسلایدر (dots) در تم روشن */
-.fullwidth-slider-section .slick-dots li button { background: #c1d3c4; }
-.fullwidth-slider-section .slick-dots li.slick-active button { background: #4f8068; }
+.fullwidth-slider-section .slick-dots li button { background: #ebcbd4; }
+.fullwidth-slider-section .slick-dots li.slick-active button { background: #8b1538; }
 
 /* ═══════════════════════════════════════════════════════════════════════
    ۵) بخش HERO
    ═══════════════════════════════════════════════════════════════════════ */
 .d-hero {
-    background: linear-gradient(180deg, #ffffff 0%, #eef5ed 100%);
-    border-bottom: 1px solid #e0eae0;
+    background: linear-gradient(180deg, var(--diyar-card-bg) 0%, #fbeff2 100%);
+    border-bottom: 1px solid #ebcbd4;
 }
 .d-hero-badge {
-    background: #e7f1e7;
-    color: #315d4d;
-    border: 1px solid #d2e6d6;
+    background: #fbeff2;
+    color: #4a0f1a;
+    border: 1px solid #ebcbd4;
 }
-.d-hero-badge .dot { background: #4f8068; }
-.d-hero h1 { color: #204d40; }
+.d-hero-badge .dot { background: #8b1538; }
+.d-hero h1 { color: #4a0f1a; }
 .d-hero > .container p,
-.d-hero .d-hero-content p { color: #65776b; }
+.d-hero .d-hero-content p { color: #5c4b50; }
 .gold-line {
     background: var(--grad-gold);
     -webkit-background-clip: text;
     background-clip: text;
     -webkit-text-fill-color: transparent;
 }
-.d-hero-stat strong { color: #4f8068; }
-.d-hero-stat span { color: #65776b; }
+.d-hero-stat strong { color: #8b1538; }
+.d-hero-stat span { color: #5c4b50; }
 
 /* کارت‌های شناور hero */
 .d-hero-float-card {
-    background: #ffffff;
-    border: 1px solid #e0eae0;
-    box-shadow: 0 8px 26px rgba(40,61,51,.10);
+    background: var(--diyar-card-bg);
+    border: 1px solid #ebcbd4;
+    box-shadow: 0 8px 26px rgba(74, 15, 26,.10);
 }
 .d-hero-float-card .fc-icon {
     background: var(--grad-gold);
     color: #ffffff;
 }
-.d-hero-float-card .fc-text strong { color: #204d40; }
-.d-hero-float-card .fc-text span { color: #65776b; }
+.d-hero-float-card .fc-text strong { color: #4a0f1a; }
+.d-hero-float-card .fc-text span { color: #5c4b50; }
 
 /* حلقه‌های تزئینی hero — از طلایی به سبز جنگلی */
-.d-hero-ring { border-color: rgba(79,128,104,.16); }
+.d-hero-ring { border-color: rgba(139, 21, 56,.16); }
 
 /* «قرقره نخ» — جایگزین «الماسِ» تم قبلی */
 .d-hero-spool {
@@ -292,14 +300,14 @@ a:hover, a:focus { color: #315d4d; }
     margin: 0 auto;
     border-radius: 50%;
     background:
-        radial-gradient(circle at 50% 50%, #ffffff 0 26%, transparent 27%),
+        radial-gradient(circle at 50% 50%, var(--diyar-card-bg) 0 26%, transparent 27%),
         repeating-conic-gradient(from 0deg,
-            #4f8068 0deg 12deg,
-            #7fa38a 12deg 24deg,
-            #ff6b52 24deg 32deg,
-            #f2b134 32deg 40deg,
-            #4f8068 40deg 52deg);
-    box-shadow: 0 14px 40px rgba(79,128,104,.22), inset 0 0 0 10px rgba(255,255,255,.55);
+            #8b1538 0deg 12deg,
+            #b91d3c 12deg 24deg,
+            #b91d3c 24deg 32deg,
+            #b91d3c 32deg 40deg,
+            #8b1538 40deg 52deg);
+    box-shadow: 0 14px 40px rgba(139, 21, 56,.22), inset 0 0 0 10px rgba(255,255,255,.55);
     animation: kp-spin 26s linear infinite;
 }
 .d-hero-spool::after {
@@ -307,8 +315,8 @@ a:hover, a:focus { color: #315d4d; }
     position: absolute;
     inset: 34%;
     border-radius: 50%;
-    background: #ffffff;
-    box-shadow: inset 0 0 0 6px #e0eae0;
+    background: var(--diyar-card-bg);
+    box-shadow: inset 0 0 0 6px #ebcbd4;
 }
 @keyframes kp-spin { to { transform: rotate(360deg); } }
 @media (prefers-reduced-motion: reduce) {
@@ -319,30 +327,30 @@ a:hover, a:focus { color: #315d4d; }
    ۶) کارت‌های مزیت، دسته‌بندی و بخش‌های عمومی
    ═══════════════════════════════════════════════════════════════════════ */
 .d-services {
-    background: #ffffff;
-    border-top: 1px solid #ecf2ea;
-    border-bottom: 1px solid #ecf2ea;
+    background: var(--diyar-card-bg);
+    border-top: 1px solid #fbeff2;
+    border-bottom: 1px solid #fbeff2;
 }
 .d-service-card {
-    background: #f7faf5;
-    border: 1px solid #e5ede5;
-    box-shadow: 0 2px 10px rgba(40,61,51,.04);
+    background: #f8e8ec;
+    border: 1px solid #ebcbd4;
+    box-shadow: 0 2px 10px rgba(74, 15, 26,.04);
 }
-.d-service-card h5 { color: #204d40; }
-.d-service-card p { color: #65776b; }
+.d-service-card h5 { color: #4a0f1a; }
+.d-service-card p { color: #5c4b50; }
 
 .d-cat-card {
-    background: #ffffff;
-    border: 1px solid #e5ede5;
-    box-shadow: 0 3px 14px rgba(40,61,51,.06);
+    background: var(--diyar-card-bg);
+    border: 1px solid #ebcbd4;
+    box-shadow: 0 3px 14px rgba(74, 15, 26,.06);
 }
 .d-cat-card:hover {
-    border-color: #4f8068;
-    box-shadow: 0 12px 30px rgba(79,128,104,.16);
+    border-color: #8b1538;
+    box-shadow: 0 12px 30px rgba(139, 21, 56,.16);
     transform: translateY(-4px);
 }
-.d-cat-card h4 { color: #204d40; }
-.d-cat-card .cat-count { color: #65776b; }
+.d-cat-card h4 { color: #4a0f1a; }
+.d-cat-card .cat-count { color: #5c4b50; }
 
 /* آیکون برداری دسته‌بندی — به‌جای فایل SVG؛ هیچ درخواست شبکه‌ای و
    هیچ امکان تصویر شکسته (۴۰۴) وجود ندارد. */
@@ -353,8 +361,8 @@ a:hover, a:focus { color: #315d4d; }
     width: 90px;
     height: 90px;
     border-radius: 50%;
-    background: linear-gradient(145deg, #e7f1e7, #d6e8d8);
-    color: #4f8068;
+    background: linear-gradient(145deg, #fbeff2, #ebcbd4);
+    color: #8b1538;
     font-size: 38px;
     line-height: 1;
 }
@@ -364,45 +372,45 @@ a:hover, a:focus { color: #315d4d; }
 }
 
 .d-trust {
-    background: linear-gradient(180deg, #ffffff 0%, #eef5ed 100%);
+    background: linear-gradient(180deg, var(--diyar-card-bg) 0%, #fbeff2 100%);
 }
 .d-trust-feature .tf-icon {
-    background: #e7f1e7;
-    color: #4f8068;
+    background: #fbeff2;
+    color: #8b1538;
 }
-.d-trust-feature h5 { color: #204d40; }
-.d-trust-feature p { color: #65776b; }
+.d-trust-feature h5 { color: #4a0f1a; }
+.d-trust-feature p { color: #5c4b50; }
 
 /* ماکت کناری بخش «راهنمای خرید» — جانشین ماکت «گواهی اصالت» */
 .d-cert-mockup {
-    background: #ffffff;
-    border: 1px solid #e0eae0;
-    box-shadow: 0 14px 40px rgba(40,61,51,.10);
+    background: var(--diyar-card-bg);
+    border: 1px solid #ebcbd4;
+    box-shadow: 0 14px 40px rgba(74, 15, 26,.10);
 }
 .d-cert-mockup .cert-head h3,
-.d-cert-mockup .cert-head h6 { color: #204d40; }
-.d-cert-mockup .cert-row { color: #42554a; border-bottom: 1px solid #ecf2ea; }
-.d-cert-mockup .cert-row span:last-child { color: #4f8068; font-weight: 600; }
+.d-cert-mockup .cert-head h6 { color: #4a0f1a; }
+.d-cert-mockup .cert-row { color: #4a0f1a; border-bottom: 1px solid #fbeff2; }
+.d-cert-mockup .cert-row span:last-child { color: #8b1538; font-weight: 600; }
 .d-cert-mockup .cert-seal {
     background: var(--grad-gold);
     color: #ffffff;
 }
-.d-cert-mockup .cert-qr { background: #ecf2ea; border: 1px solid #d8e5d8; }
+.d-cert-mockup .cert-qr { background: #fbeff2; border: 1px solid #ebcbd4; }
 
-.d-articles { background: #ffffff; }
+.d-articles { background: var(--diyar-card-bg); }
 
 /* بخش تخفیف / فلش‌دی‌ال — رنگ مرجانی برای جلب توجه */
 .flash-deal-section,
-.d-flash-deal { background: #ffffff; }
+.d-flash-deal { background: var(--diyar-card-bg); }
 .d-countdown span,
 .discount-badge,
-.badge-discount { background: #ff6b52; color: #ffffff; }
+.badge-discount { background: #b91d3c; color: #ffffff; }
 
 /* نشان‌های تخفیف و ویژه با مرجانی */
 .d-price .new,
-.product-price-box .new-price { color: #4f8068; }
+.product-price-box .new-price { color: #8b1538; }
 .d-price .old,
-.product-price-box .old-price { color: #8c9b90; }
+.product-price-box .old-price { color: #76666a; }
 
 /* ═══════════════════════════════════════════════════════════════════════
    ۷) کارت محصول — تمیز، سفید، سایه نرم
@@ -411,43 +419,43 @@ a:hover, a:focus { color: #315d4d; }
 .card-body,
 .hover-bg,
 .cart-product-row {
-    background: #ffffff;
-    border-color: #e5ede5;
+    background: var(--diyar-card-bg);
+    border-color: #ebcbd4;
 }
 .product-card,
-.hover-bg { box-shadow: 0 2px 10px rgba(40,61,51,.05); }
+.hover-bg { box-shadow: 0 2px 10px rgba(74, 15, 26,.05); }
 .product-title,
 .hover-bg h3 a,
-.card-title { color: #283d33; }
+.card-title { color: #1a1a1a; }
 .product-title:hover,
-.hover-bg h3 a:hover { color: #4f8068; }
+.hover-bg h3 a:hover { color: #8b1538; }
 
 /* دکمه‌های خرید */
 .btn-primary,
 .btn-styled {
     background: var(--grad-gold) !important;
-    border-color: #4f8068 !important;
+    border-color: #8b1538 !important;
     color: #ffffff !important;
 }
 .btn-primary:hover,
 .btn-styled:hover {
-    background: linear-gradient(135deg, #315d4d 0%, #4f8068 100%) !important;
+    background: linear-gradient(135deg, #4a0f1a 0%, #8b1538 100%) !important;
 }
 
 /* ═══════════════════════════════════════════════════════════════════════
    ۸) فوتر
    ═══════════════════════════════════════════════════════════════════════ */
 .d-footer {
-    background: #ffffff;
-    border-top: 3px solid #4f8068;
-    box-shadow: 0 -2px 16px rgba(40,61,51,.05);
+    background: var(--diyar-card-bg);
+    border-top: 3px solid #8b1538;
+    box-shadow: 0 -2px 16px rgba(74, 15, 26,.05);
 }
 .d-footer-perks {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
     gap: 16px;
     padding: 26px 0;
-    border-bottom: 1px solid #ecf2ea;
+    border-bottom: 1px solid #fbeff2;
 }
 .d-perk {
     display: flex;
@@ -462,44 +470,44 @@ a:hover, a:focus { color: #315d4d; }
     height: 46px;
     flex: 0 0 46px;
     border-radius: 12px;
-    background: #e7f1e7;
-    color: #4f8068;
+    background: #fbeff2;
+    color: #8b1538;
     font-size: 22px;
 }
-.d-perk-txt strong { display: block; color: #204d40; font-size: 14px; }
-.d-perk-txt span { display: block; color: #65776b; font-size: 12.5px; }
+.d-perk-txt strong { display: block; color: #4a0f1a; font-size: 14px; }
+.d-perk-txt span { display: block; color: #5c4b50; font-size: 12.5px; }
 
-.d-footer .d-logo-text .brand-name { color: #204d40; }
-.d-footer .d-logo-text .brand-tag { color: #65776b; }
-.d-footer h5 { color: #204d40; }
+.d-footer .d-logo-text .brand-name { color: #4a0f1a; }
+.d-footer .d-logo-text .brand-tag { color: #5c4b50; }
+.d-footer h5 { color: #4a0f1a; }
 .d-footer-links a,
-.d-footer-contact li { color: #65776b; }
-.d-footer-links a:hover { color: #4f8068; }
-.d-footer-about { color: #65776b; }
+.d-footer-contact li { color: #5c4b50; }
+.d-footer-links a:hover { color: #8b1538; }
+.d-footer-about { color: #5c4b50; }
 .d-footer-social a {
-    background: #ecf2ea;
-    color: #42554a;
+    background: #fbeff2;
+    color: #4a0f1a;
 }
-.d-footer-social a:hover { background: #4f8068; color: #ffffff; }
+.d-footer-social a:hover { background: #8b1538; color: #ffffff; }
 .d-footer-bottom {
-    border-top: 1px solid #ecf2ea;
-    color: #65776b;
+    border-top: 1px solid #fbeff2;
+    color: #5c4b50;
 }
-.d-newsletter-note { color: #65776b; font-size: 12.5px; margin: 4px 0 8px; }
+.d-newsletter-note { color: #5c4b50; font-size: 12.5px; margin: 4px 0 8px; }
 .d-newsletter-form input {
-    background: #f7faf5;
-    border: 1px solid #e0eae0;
-    color: #283d33;
+    background: #f8e8ec;
+    border: 1px solid #ebcbd4;
+    color: #1a1a1a;
 }
-.d-newsletter-form button { background: #4f8068; color: #ffffff; }
+.d-newsletter-form button { background: #8b1538; color: #ffffff; }
 
 /* ═══════════════════════════════════════════════════════════════════════
    ۹) اسکرول‌بار — هماهنگ با تم روشن
    ═══════════════════════════════════════════════════════════════════════ */
 ::-webkit-scrollbar { width: 10px; height: 10px; }
-::-webkit-scrollbar-track { background: #f1f5ef; }
-::-webkit-scrollbar-thumb { background: #c1d3c5; border-radius: 6px; }
-::-webkit-scrollbar-thumb:hover { background: #4f8068; }
+::-webkit-scrollbar-track { background: #fbeff2; }
+::-webkit-scrollbar-thumb { background: #ebcbd4; border-radius: 6px; }
+::-webkit-scrollbar-thumb:hover { background: #8b1538; }
 
 /* ═══════════════════════════════════════════════════════════════════════
    ۱۰) صفحات محتوایی تازه (راهنما، سؤالات متداول، سیاست‌ها)
@@ -510,29 +518,29 @@ a:hover, a:focus { color: #315d4d; }
    ═══════════════════════════════════════════════════════════════════════ */
 .kp-crumb {
     font-size: 13px;
-    color: #65776b;
+    color: #5c4b50;
     margin-bottom: 14px;
     display: flex;
     align-items: center;
     gap: 8px;
     flex-wrap: wrap;
 }
-.kp-crumb a { color: #4f8068; text-decoration: none; }
+.kp-crumb a { color: #8b1538; text-decoration: none; }
 .kp-crumb a:hover { text-decoration: underline; }
-.kp-crumb-current { color: #42554a; font-weight: 600; }
+.kp-crumb-current { color: #4a0f1a; font-weight: 600; }
 
 .kp-page {
     border-radius: 16px;
-    box-shadow: 0 2px 14px rgba(40,61,51,.05);
+    box-shadow: 0 2px 14px rgba(74, 15, 26,.05);
 }
 .kp-page-title {
     font-size: clamp(22px, 2.6vw, 30px);
     font-weight: 800;
-    color: #204d40;
+    color: #4a0f1a;
     margin-bottom: 12px;
 }
 .kp-lead {
-    color: #65776b;
+    color: #5c4b50;
     font-size: 15.5px;
     line-height: 2;
     margin-bottom: 22px;
@@ -540,16 +548,16 @@ a:hover, a:focus { color: #315d4d; }
 .kp-h2 {
     font-size: clamp(17px, 1.6vw, 21px);
     font-weight: 700;
-    color: #204d40;
+    color: #4a0f1a;
     margin: 30px 0 12px;
     padding-right: 12px;
-    border-right: 4px solid #4f8068;
+    border-right: 4px solid #8b1538;
     line-height: 1.6;
 }
-.kp-page p { color: #42554a; line-height: 2; }
-.kp-page a { color: #4f8068; text-decoration: underline; text-underline-offset: 3px; }
+.kp-page p { color: #4a0f1a; line-height: 2; }
+.kp-page a { color: #8b1538; text-decoration: underline; text-underline-offset: 3px; }
 .kp-list { padding-right: 20px; margin: 0 0 12px; }
-.kp-list li { color: #42554a; line-height: 2; margin-bottom: 6px; }
+.kp-list li { color: #4a0f1a; line-height: 2; margin-bottom: 6px; }
 
 /* گام‌های خرید — شماره‌گذاری دایره‌ای سبز جنگلی */
 .kp-steps {
@@ -561,7 +569,7 @@ a:hover, a:focus { color: #315d4d; }
 .kp-steps > li {
     position: relative;
     padding: 18px 62px 18px 0;
-    border-bottom: 1px solid #ecf2ea;
+    border-bottom: 1px solid #fbeff2;
     counter-increment: kpstep;
 }
 .kp-steps > li:last-child { border-bottom: none; }
@@ -583,19 +591,19 @@ a:hover, a:focus { color: #315d4d; }
 }
 .kp-steps > li > strong {
     display: block;
-    color: #204d40;
+    color: #4a0f1a;
     font-size: 16px;
     margin-bottom: 6px;
 }
-.kp-steps > li > p { margin: 0; color: #65776b; }
+.kp-steps > li > p { margin: 0; color: #5c4b50; }
 
 /* سؤالات متداول */
 .kp-faq .d-faq-item {
-    border: 1px solid #e5ede5;
+    border: 1px solid #ebcbd4;
     border-radius: 12px;
     margin-bottom: 10px;
     overflow: hidden;
-    background: #ffffff;
+    background: var(--diyar-card-bg);
 }
 .kp-faq .d-faq-q {
     padding: 16px 18px;
@@ -605,16 +613,16 @@ a:hover, a:focus { color: #315d4d; }
     justify-content: space-between;
     gap: 12px;
     font-weight: 600;
-    color: #204d40;
-    background: #fbfcf9;
+    color: #4a0f1a;
+    background: #fff8fa;
 }
-.kp-faq .d-faq-q i { color: #4f8068; transition: transform .25s ease; }
-.kp-faq .d-faq-item.open .d-faq-q { background: #e7f1e7; }
+.kp-faq .d-faq-q i { color: #8b1538; transition: transform .25s ease; }
+.kp-faq .d-faq-item.open .d-faq-q { background: #fbeff2; }
 .kp-faq .d-faq-item.open .d-faq-q i { transform: rotate(180deg); }
 .kp-faq .d-faq-a {
     display: none;
     padding: 0 18px 18px;
-    color: #42554a;
+    color: #4a0f1a;
     line-height: 2;
 }
 .kp-faq .d-faq-item.open .d-faq-a { display: block; }
@@ -623,46 +631,46 @@ a:hover, a:focus { color: #315d4d; }
 .kp-empty-state {
     text-align: center;
     padding: 44px 20px;
-    background: #f7faf5;
-    border: 1px dashed #cbdccf;
+    background: #f8e8ec;
+    border: 1px dashed #ebcbd4;
     border-radius: 14px;
 }
 .kp-empty-state i {
     font-size: 44px;
-    color: #4f8068;
+    color: #8b1538;
     display: block;
     margin-bottom: 14px;
 }
 .kp-empty-state h3 {
     font-size: 18px;
-    color: #204d40;
+    color: #4a0f1a;
     margin-bottom: 8px;
     font-weight: 700;
 }
-.kp-empty-state p { color: #65776b; margin: 0; }
+.kp-empty-state p { color: #5c4b50; margin: 0; }
 
 /* ستون کناری صفحات محتوایی */
-.kp-side { border-radius: 16px; box-shadow: 0 2px 14px rgba(40,61,51,.05); }
+.kp-side { border-radius: 16px; box-shadow: 0 2px 14px rgba(74, 15, 26,.05); }
 .kp-side-title {
     font-size: 16px;
     font-weight: 700;
-    color: #204d40;
+    color: #4a0f1a;
     margin-bottom: 12px;
     padding-bottom: 10px;
-    border-bottom: 2px solid #e7f1e7;
+    border-bottom: 2px solid #fbeff2;
 }
 .kp-side-links { list-style: none; padding: 0; margin: 0; }
-.kp-side-links li { border-bottom: 1px solid #f1f5ef; }
+.kp-side-links li { border-bottom: 1px solid #fbeff2; }
 .kp-side-links li:last-child { border-bottom: none; }
 .kp-side-links a {
     display: block;
     padding: 9px 0;
-    color: #42554a;
+    color: #4a0f1a;
     text-decoration: none;
     font-size: 14px;
     transition: color .2s ease, padding-right .2s ease;
 }
-.kp-side-links a:hover { color: #4f8068; padding-right: 5px; }
+.kp-side-links a:hover { color: #8b1538; padding-right: 5px; }
 
 /* ═══════════════════════════════════════════════════════════════════════
    ۱۱) فوتر موبایلی (چسبان پایین صفحه)
@@ -677,9 +685,9 @@ a:hover, a:focus { color: #315d4d; }
     right: 0;
     left: 0;
     z-index: 1030;
-    background: #ffffff;
-    border-top: 1px solid #e0eae0;
-    box-shadow: 0 -4px 20px rgba(40,61,51,.10);
+    background: var(--diyar-card-bg);
+    border-top: 1px solid #ebcbd4;
+    box-shadow: 0 -4px 20px rgba(74, 15, 26,.10);
     padding-bottom: env(safe-area-inset-bottom, 0);
     direction: rtl;
 }
@@ -696,7 +704,7 @@ a:hover, a:focus { color: #315d4d; }
     justify-content: center;
     gap: 3px;
     padding: 8px 2px 7px;
-    color: #65776b;
+    color: #5c4b50;
     text-decoration: none;
     font-size: 10.5px;
     line-height: 1.4;
@@ -706,14 +714,14 @@ a:hover, a:focus { color: #315d4d; }
 }
 .kp-mf-item i { font-size: 20px; line-height: 1; }
 .kp-mf-item:hover,
-.kp-mf-item:focus { color: #4f8068; text-decoration: none; }
-.kp-mf-item.active { color: #4f8068; background: #eef5ed; }
+.kp-mf-item:focus { color: #8b1538; text-decoration: none; }
+.kp-mf-item.active { color: #8b1538; background: #fbeff2; }
 .kp-mf-item.active::before {
     content: "";
     position: absolute;
     top: 0; right: 22%; left: 22%;
     height: 2px;
-    background: #4f8068;
+    background: #8b1538;
     border-radius: 0 0 3px 3px;
 }
 .kp-mf-badge {
@@ -724,7 +732,7 @@ a:hover, a:focus { color: #315d4d; }
     height: 17px;
     padding: 0 4px;
     border-radius: 9px;
-    background: #ff6b52;
+    background: #b91d3c;
     color: #ffffff;
     font-size: 10px;
     font-weight: 700;
@@ -762,5 +770,5 @@ a:hover, a:focus { color: #315d4d; }
     .d-footer,
     .d-header,
     .d-back-top { display: none !important; }
-    body { background: #ffffff !important; padding-bottom: 0 !important; }
+    body { background: var(--diyar-card-bg) !important; padding-bottom: 0 !important; }
 }
