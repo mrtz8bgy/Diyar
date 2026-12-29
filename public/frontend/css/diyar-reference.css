@@ -891,7 +891,7 @@ a:focus { color: var(--kp-green-dark); }
 .kp-homepage .d-trust-inner { display: block !important; }
 .kp-homepage .d-trust-content {
     padding: 17px 20px !important;
-    background: #d41e40;
+    background: linear-gradient(135deg, #240b0d 0%, #6e181d 100%) !important;
     border: 1px solid #e4ede3;
     border-radius: 16px;
 }
@@ -1099,14 +1099,14 @@ a:focus { color: var(--kp-green-dark); }
     color: var(--kp-green);
     font-size: 20px;
 }
-.kp-homepage .kp-newsletter-kicker { display: block; margin-bottom: 2px; color: #729079; font-size: 10px; font-weight: 700; }
+.kp-homepage .kp-newsletter-kicker {display: block;margin-bottom: 2px;color: #e5eee7;font-size: 10px;font-weight: 700;}
 .kp-homepage .kp-newsletter-card h2 {
     margin: 0 0 3px;
     color: var(--kp-forest) !important;
     font-size: 17px;
     font-weight: 800;
 }
-.kp-homepage .kp-newsletter-card p { margin: 0; color: #6b7c70 !important; font-size: 11.5px; }
+.kp-homepage .kp-newsletter-card p {margin: 0;color: #eef8f1 !important;font-size: 11.5px;}
 .kp-homepage .kp-newsletter-form {
     display: flex;
     align-items: center;
@@ -1260,9 +1260,9 @@ a:focus { color: var(--kp-green-dark); }
         direction: ltr;
     }
     .d-header-icons { grid-area: icons; justify-self: start; gap: 5px; }
-    .d-header-icons > a[title="پیگیری سفارش"],
-    .d-header-icons > a[title="راهنمای خرید"],
-    .d-header-icons > a[title="مقایسه"] { display: none !important; }
+    .d-header-icons > a[title="Ù¾ÛŒÚ¯ÛŒØ±ÛŒ Ø³ÙØ§Ø±Ø´"],
+    .d-header-icons > a[title="Ø±Ø§Ù‡Ù†Ù…Ø§ÛŒ Ø®Ø±ÛŒØ¯"],
+    .d-header-icons > a[title="Ù…Ù‚Ø§ÛŒØ³Ù‡"] { display: none !important; }
     .d-icon-btn { width: 32px !important; height: 32px !important; font-size: 16px !important; }
     .d-mobile-toggle { grid-area: toggle; display: flex !important; width: 34px; height: 34px; }
     .d-logo { grid-area: logo; justify-self: end; gap: 5px; }

@@ -109,7 +109,7 @@
                             </div>
                         </div>
                     </div>
-                    @if ($demoMode)
+                  <!--   @if ($demoMode)
                         <div class="bg-white p-4 mx-auto mt-4">
                             <div class="">
                                 <table class="table table-responsive table-bordered mb-0">
@@ -126,7 +126,7 @@
                                 </table>
                             </div>
                         </div>
-                    @endif
+                    @endif -->
                 </div>
             </div>
         </div>
